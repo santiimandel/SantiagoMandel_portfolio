@@ -305,16 +305,22 @@ button.callout:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .bl-cap b{font-weight:500;color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.bl-logo,.bl-glow{transition:none}}
 
-/* ---------- language toggle ---------- */
-.lang{display:inline-flex;border:1px solid var(--ctl);border-radius:4px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;padding:6px 9px;color:var(--muted)}
-.lang button+button{border-left:1px solid var(--ctl)}
-.lang button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
-.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media (pointer:coarse){.lang button{padding:8px 10px}}
-@media (max-width:420px){.avail{display:none}}
+/* ---------- language button: one big, obvious switch ---------- */
+.langb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 12px;border-radius:999px;
+  border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--fg);
+  font-family:var(--f-body);font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.langb svg{color:var(--accent);flex:none;transition:color .2s}
+.langb:hover{background:var(--accent);color:#1b1205}.langb:hover svg{color:#1b1205}
+.langb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (pointer:coarse){.langb{height:42px;padding:0 16px 0 13px;font-size:15px}}
 /* ---------- sound toggle ---------- */
-.snd{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);padding:6px 10px;border:1px solid var(--ctl);border-radius:4px;min-height:20px}
+.snd .w1,.snd .w2{display:none}.snd[aria-pressed="true"] .w1,.snd[aria-pressed="true"] .w2{display:inline}.snd[aria-pressed="true"] .x{display:none}
+.snd[aria-pressed="true"] .w2{animation:spkw 1.6s ease-in-out infinite}
+@keyframes spkw{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.snd[aria-pressed="true"] .w2{animation:none}}
+.snd:hover{color:var(--fg);border-color:var(--fg)}
+
+.snd{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:36px;height:36px;box-sizing:border-box;color:var(--muted);border:1px solid var(--ctl);border-radius:999px}
 .snd:hover{color:var(--fg)}
 .snd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .snd[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
@@ -324,9 +330,13 @@ button.callout:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .snd[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.3s}.snd[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}.snd[aria-pressed="true"] .eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .bar{gap:12px}
-.hdr-r{display:flex;align-items:center;gap:14px}
-@media (max-width:760px){.snd .snd-l{display:none}.snd{padding:8px}}
-@media (pointer:coarse){.snd{min-height:28px}}
+.hdr-r{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.avail,.now{white-space:nowrap}
+@media (max-width:1180px){.now{display:none}}
+@media (max-width:1020px){.af{display:none}}
+@media (max-width:860px){.avail{display:none}}
+
+@media (pointer:coarse){.snd{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.snd[aria-pressed="true"] .eq i{animation:none;height:8px}}
 
 /* ---------- boot / loading screen ---------- */
@@ -477,7 +487,7 @@ html.has-cur,html.has-cur body *:not(input):not(select):not(textarea){cursor:non
   <div class="wrap bar">
     <a class="brand" href="#top"><i aria-hidden="true"></i>Santiago Mandel</a>
     <nav aria-label="Sections"><a href="#reel">Reel</a><a href="#about">About</a><a href="#sh010">Chair</a><a href="#sh020">Eladio</a><a href="#sh030">Kara</a><a href="#brands">Brands</a><a href="#contact">Contact</a></nav>
-    <div class="hdr-r"><div class="lang" id="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true" lang="en">EN</button><button type="button" data-l="es" aria-pressed="false" lang="es">ES</button></div><button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Sound effects"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l" id="sndl">Sound off</span></button><span class="avail mono"><span class="now" id="now" aria-live="off">Viewport</span><a class="avail-l" href="#contact"><span class="dot" aria-hidden="true"></span>Available<span class="af"> for freelance</span></a></span></div>
+    <div class="hdr-r"><button class="langb" type="button" id="langbtn" lang="es" aria-label="Ver la página en español"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langl">Español</span></button><button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Sound effects"><svg class="spk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="sr" id="sndl">Sound off</span></button><span class="avail mono"><span class="now" id="now" aria-live="off">Viewport</span><a class="avail-l" href="#contact"><span class="dot" aria-hidden="true"></span>Available<span class="af"> for freelance</span></a></span></div>
   </div>
   <div class="tl" id="tl" aria-hidden="true"><i class="tl-fill" id="tlfill"></i></div>
 </header>
@@ -763,7 +773,9 @@ html.has-cur,html.has-cur body *:not(input):not(select):not(textarea){cursor:non
     function set(l){lang=l;document.documentElement.lang=l;
       nodes.forEach(n=>{if(!n.isConnected){nodes.delete(n);return}n.__es=null;n.nodeValue=n.__en});
       walk(document.body);attrs();
-      document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
+      const lb=document.getElementById('langbtn'),ll=document.getElementById('langl');
+      if(lb){lb.__es=null;const to=l==='es'?'en':'es';ll.__es=ll.textContent=to==='es'?'Español':'English';lb.lang=to;lb.dataset.to=to;
+        lb.setAttribute('aria-label',to==='es'?'Ver la página en español':'View the page in English');lb.dataset.enarialabel=lb.getAttribute('aria-label')}
       try{localStorage.setItem('sm-lang',l)}catch(e){}
       if(window.fitTitle)fitTitle();if(window.fitCases)fitCases()}
     new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')apply(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?apply(n):n.nodeType===1&&walk(n))}))
@@ -771,7 +783,7 @@ html.has-cur,html.has-cur body *:not(input):not(select):not(textarea){cursor:non
     let start='en';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sm-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
     return{set,get lang(){return lang},start:start==='es'?'es':'en'};
   })();
-  document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)I18N.set(b.dataset.l)});
+  document.getElementById('langbtn').addEventListener('click',e=>{I18N.set(e.currentTarget.dataset.to||'es')});
   I18N.set(I18N.start);
 
   document.documentElement.lang='en';
@@ -811,7 +823,7 @@ html.has-cur,html.has-cur body *:not(input):not(select):not(textarea){cursor:non
   })();
   (function(){
     const b=document.getElementById('snd'),l=document.getElementById('sndl');
-    function paint(){b.setAttribute('aria-pressed',SFX.on?'true':'false');l.textContent=SFX.on?'Sound on':'Sound off'}
+    function paint(){b.setAttribute('aria-pressed',SFX.on?'true':'false');l.textContent=SFX.on?'Sound on':'Sound off';b.title=document.documentElement.lang==='es'?(SFX.on?'Sonido activado':'Sonido desactivado'):(SFX.on?'Sound on':'Sound off')}
     paint();b.addEventListener('click',()=>{SFX.set(!SFX.on);paint()});
     /* hover ticks on interactive things (mouse only) */
     let lastEl=null;
